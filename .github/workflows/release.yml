@@ -25,13 +25,13 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout latest main
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 24
           cache: npm
@@ -81,11 +81,10 @@ jobs:
     needs: publish-source
     if: vars.RELEASE_BINARIES == 'true'
     env:
-      SPARKLE_VERSION: "2.10.0"
       SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.publish-source.outputs.tag }}
           fetch-depth: 0
@@ -110,6 +109,7 @@ jobs:
       - name: Download Sparkle tools
         if: env.SPARKLE_ED_PRIVATE_KEY != ''
         run: |
+          SPARKLE_VERSION=$(jq -er '.pins[] | select(.identity == "sparkle") | .state.version' Package.resolved)
           mkdir -p .sparkle
           curl -sL "https://github.com/sparkle-project/Sparkle/releases/download/${SPARKLE_VERSION}/Sparkle-${SPARKLE_VERSION}.tar.xz" -o .sparkle/sparkle.tar.xz
           tar -xJf .sparkle/sparkle.tar.xz -C .sparkle
