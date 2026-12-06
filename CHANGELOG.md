@@ -1,5 +1,11 @@
 # skillbox
 
+## 0.9.6
+
+### Patch Changes
+
+- [#39](https://github.com/mmurakaru/skillbox/pull/39) [`9274653`](https://github.com/mmurakaru/skillbox/commit/9274653665ad30d99a0f304106c15162038787c2) Thanks [@mmurakaru](https://github.com/mmurakaru)! - Update Sparkle to 2.10.1.
+
 ## 0.9.5
 
 ### Patch Changes
