@@ -99,7 +99,8 @@ struct LocalModelStoreTests {
         await store.rescan().value
 
         #expect(store.models.map(\.name) == ["tiny"])
-        #expect(store.isScanning == false)
+        // The folder watcher can report the new file late and start one more scan.
+        try await waitUntil { !store.isScanning }
     }
 
     @Test func slowOlderScanDoesNotOverwriteNewerScan() async {
